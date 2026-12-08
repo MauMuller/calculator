@@ -1,0 +1,24 @@
+sessions {
+    shape: sql_table
+    id: uuid {constraint: primary key}
+    name: varchar(255)
+    created_at: timestamp
+    updated_at: timestamp
+}
+
+calculations {
+    shape: sql_table
+    id: uuid {constraint: primary key}
+    fK_id_sessions: uuid {constraint: foreign key}
+    operation: jsonb
+}
+
+variables {
+    shape: sql_table
+    id: uuid {constraint: primary key}
+    fk_id_calculations: uuid {constraint: foreign key}
+    name: varchar(50)
+}
+
+calculations.fK_id_sessions -> sessions.id
+variables.fk_id_calculations -> calculations.id
